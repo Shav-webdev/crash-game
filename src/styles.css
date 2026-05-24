@@ -1,0 +1,274 @@
+:root {
+  --bg: #0b0f14;
+  --bg-elev: #131a23;
+  --text: #e6edf3;
+  --muted: #7a8794;
+  --accent: #00c8ff;
+  --win: #2ee07a;
+  --loss: #ff3366;
+  --border: #1d2630;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.dot {
+  color: var(--accent);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.graph-wrap {
+  position: relative;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+}
+.crash-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.multiplier-overlay {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  /* will-change hints compositor — promotes to its own GPU layer. */
+  will-change: transform, opacity;
+}
+
+.multiplier {
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(0, 200, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+.multiplier .x {
+  font-size: 0.5em;
+  margin-left: 4px;
+  opacity: 0.7;
+}
+.multiplier.crashed {
+  color: var(--loss);
+  text-shadow: 0 0 24px rgba(255, 51, 102, 0.4);
+}
+.multiplier.muted {
+  color: var(--muted);
+  text-shadow: none;
+  font-size: 56px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bet-panel,
+.history {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.bet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.balance {
+  color: var(--muted);
+  font-size: 13px;
+}
+.balance strong {
+  color: var(--text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field span {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.field input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.field input:disabled {
+  opacity: 0.5;
+}
+
+.btn {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  /* Animate transform/opacity only — stays on the compositor. */
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+.btn.primary {
+  background: var(--accent);
+  color: #001722;
+}
+.btn.cashout {
+  background: var(--win);
+  color: #001b0d;
+}
+
+.result {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+}
+.result.win {
+  background: rgba(46, 224, 122, 0.12);
+  color: var(--win);
+  border: 1px solid rgba(46, 224, 122, 0.35);
+}
+.result.loss {
+  background: rgba(255, 51, 102, 0.12);
+  color: var(--loss);
+  border: 1px solid rgba(255, 51, 102, 0.35);
+}
+
+.history h3 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.history li {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+.history li.low {
+  color: var(--loss);
+}
+.history li.high {
+  color: var(--win);
+}
+.history li.mid {
+  color: var(--text);
+}
+.muted {
+  color: var(--muted);
+}
+
+.phase {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.phase.betting {
+  background: rgba(0, 200, 255, 0.15);
+  color: var(--accent);
+}
+.phase.running {
+  background: rgba(46, 224, 122, 0.15);
+  color: var(--win);
+}
+.phase.crashed {
+  background: rgba(255, 51, 102, 0.15);
+  color: var(--loss);
+}
+.phase.idle {
+  background: var(--bg-elev);
+  color: var(--muted);
+}
+
+footer {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+footer code {
+  background: var(--bg-elev);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
